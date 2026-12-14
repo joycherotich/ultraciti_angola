@@ -1,0 +1,2 @@
+export default function IconCard({icon:I,title,text,onClick,active,className=''}){const A=onClick?'button':'div';
+return <A onClick={onClick} className={`flex gap-4 rounded-2xl border p-5 text-left ${active?'border-brand bg-brand-soft':'bg-white'} ${onClick?'transition hover:shadow-lg':''} ${className}`}><span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand"><I size={26}/></span><span><b className="block text-lg">{title}</b><span className="text-sm text-ink/65">{text}</span></span></A>}

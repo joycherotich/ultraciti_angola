@@ -1,0 +1,2 @@
+import CompanyHero from '../components/company/CompanyHero.jsx';import AboutUltraciti from '../components/company/AboutUltraciti.jsx';import LaunchMarkets from '../components/company/LaunchMarkets.jsx';import ContactBar from '../components/company/ContactBar.jsx';
+export default function Company(){return <><CompanyHero/><div className="mx-auto max-w-7xl space-y-8 px-4 py-12"><div className="grid items-center gap-8 lg:grid-cols-2"><AboutUltraciti/><LaunchMarkets/></div><ContactBar/></div></>}

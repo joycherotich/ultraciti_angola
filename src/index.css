@@ -1,0 +1,10 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+body{@apply font-sans text-ink bg-white antialiased}
+:focus-visible{outline:2px solid #FF5A00;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@keyframes floaty{0%,100%{opacity:0;transform:translateY(10px)}12%,40%{opacity:1;transform:none}52%{opacity:0;transform:translateY(-8px)}}
+.float-card{animation:floaty 12s infinite both}
+@keyframes flow{to{stroke-dashoffset:-900}}
+.flow{stroke-dasharray:70 830;animation:flow 7s linear infinite}
+@keyframes word{0%{opacity:0;transform:translateY(60%)}15%,85%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-60%)}}
+.word{display:inline-block;animation:word 2.4s ease both}

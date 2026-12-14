@@ -1,0 +1,10 @@
+import {Car,Zap,Bike} from 'lucide-react';import {useEffect,useState} from 'react';import HeroMap from '../HeroMap.jsx';import {useI18n} from '../../i18n.jsx';
+const C=[[Car,'Driver arriving','Toyota Corolla · 3 min','left-[16%] bottom-6','0s'],[Zap,'Parcel picked up','Moto · Talatona → Viana · 8 min','right-6 top-8','-4s'],[Bike,'Courier on the way','Bicycle · Maianga · 12 min','right-10 bottom-10','-8s']];
+export default function HeroVisual(){const {t}=useI18n();const [photo,setPhoto]=useState(null);
+useEffect(()=>{const i=new Image();i.onload=()=>setPhoto(true);i.onerror=()=>setPhoto(false);i.src='/images/home.jpg'},[]);
+if(photo)return <div className="relative h-[320px] lg:absolute lg:right-0 lg:top-0 lg:h-full lg:w-[62%]"><img src="/images/home.jpg" alt="Ultraciti car, motorcycle courier and bicycle courier in Luanda" className="h-full w-full object-cover [object-position:40%_50%] lg:[mask-image:linear-gradient(to_right,transparent,#000_9%)]"/></div>;
+if(photo===null)return <div className="hidden lg:block"/>;
+return <div className="relative h-[340px] overflow-hidden bg-[#0a0f1e] lg:absolute lg:right-0 lg:top-0 lg:h-full lg:w-[56%] lg:[clip-path:polygon(16%_0,100%_0,100%_100%,0_100%)]"><HeroMap/>
+
+<img src="/images/home.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" onError={e=>e.currentTarget.remove()}/>
+{C.map(([E,a,b,pos,d])=><div key={a} style={{animationDelay:d}} className={`float-card absolute ${pos} hidden items-center gap-3 rounded-2xl border border-white/10 bg-[#0a0f1e]/85 px-4 py-3 text-white backdrop-blur sm:flex`}><span className="grid h-10 w-10 place-items-center rounded-xl bg-brand text-white"><E size={20}/></span><span><b className="block text-sm">{t(a)}</b><span className="text-xs text-white/60">{t(b)}</span></span></div>)}</div>}

@@ -1,0 +1,7 @@
+import {useEffect,useState} from 'react';import {useI18n} from '../../i18n.jsx';
+const P=[['gallery-car.jpg','Rides','Passengers in an Ultraciti car, Luanda'],['gallery-moto.jpg','Deliveries','Ultraciti motorcycle rider with delivery box'],['gallery-bike.jpg','Couriers','Bicycle courier on the Marginal'],['gallery-van.jpg','Fleet','Ultraciti delivery van'],['gallery-skyline.jpg','Luanda','Luanda bay and skyline']];
+// Renders only the photos that exist in /public/images; the whole section hides until at least one loads.
+export default function PhotoStrip(){const {t}=useI18n();const [ok,setOk]=useState([]);
+useEffect(()=>{P.forEach(([f])=>{const i=new Image();i.onload=()=>setOk(a=>[...a,f]);i.src='/images/'+f})},[]);
+const list=P.filter(([f])=>ok.includes(f));if(!list.length)return null;
+return <section className="mx-auto max-w-7xl px-4 pb-14"><h2 className="mb-6 text-center text-3xl font-bold">{t('Made for Luanda')}</h2><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{list.slice(0,4).map(([f,h,alt],i)=><figure key={f} className={`group relative overflow-hidden rounded-2xl ${i===0?'sm:col-span-2 lg:col-span-2':''} aspect-[4/3]`}><img src={'/images/'+f} alt={alt} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105"/><figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 to-transparent p-4 font-bold text-white">{t(h)}</figcaption></figure>)}</div></section>}

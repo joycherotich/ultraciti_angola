@@ -1,0 +1,3 @@
+import {Car,Package,Truck} from 'lucide-react';import {useI18n} from '../../i18n.jsx';import IconCard from '../shared/IconCard.jsx';
+const L=[[Car,'Corporate Rides','Safe, reliable and convenient transport for your team, executives and business guests.'],[Package,'Merchant Deliveries','On-demand and scheduled deliveries for retailers, restaurants and service businesses.'],[Truck,'Business Logistics','Flexible last-mile and city logistics for documents, parcels and bulk deliveries across Luanda.']];
+export default function BusinessServices(){const {t}=useI18n();return <section className="mx-auto grid max-w-7xl gap-4 px-4 py-12 md:grid-cols-3">{L.map(([i,h,p])=><IconCard key={h} icon={i} title={t(h)} text={t(p)}/>)}</section>}

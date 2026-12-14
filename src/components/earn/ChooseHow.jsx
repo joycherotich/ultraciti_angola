@@ -1,0 +1,4 @@
+import {Car,Bike,Zap} from 'lucide-react';import {useI18n} from '../../i18n.jsx';import IconCard from '../shared/IconCard.jsx';
+export const KINDS=[['car',Car,'Drivers','Use your car to give rides across Luanda.'],['moto',Zap,'Riders','Deliver people and parcels on a motorcycle.'],['bike',Bike,'Cyclists','Make fast, efficient deliveries by bicycle.']];
+export default function ChooseHow({kind,onPick}){const {t}=useI18n();return <section className="bg-brand-soft/60"><div className="mx-auto grid max-w-7xl items-center gap-6 px-4 py-10 lg:grid-cols-[1fr_2fr]"><div><h2 className="text-3xl font-bold">{t('Choose how you earn')}</h2><p className="mt-2 text-ink/70">{t('Whether you have a car, motorcycle or bicycle, there’s a place for you at Ultraciti.')}</p></div>
+<div role="radiogroup" className="grid gap-3 sm:grid-cols-3">{KINDS.map(([id,i,h,p])=><IconCard key={id} icon={i} title={t(h)} text={t(p)} active={kind===id} onClick={()=>onPick(id)}/>)}</div></div></section>}

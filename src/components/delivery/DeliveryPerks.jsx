@@ -1,0 +1,3 @@
+import {Zap,ShieldCheck,Package,Building2} from 'lucide-react';import {useI18n} from '../../i18n.jsx';import IconCard from '../shared/IconCard.jsx';
+const L=[[Zap,'Fast','Quick pickup and delivery across Luanda.'],[ShieldCheck,'Reliable','Your items handled with care and tracking.'],[Package,'Versatile','Parcels, documents, food, groceries and more.'],[Building2,'For Business','Delivery solutions for merchants and organizations.']];
+export default function DeliveryPerks(){const {t}=useI18n();return <section className="mx-auto grid max-w-7xl gap-4 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">{L.map(([i,h,p])=><IconCard key={h} icon={i} title={t(h)} text={t(p)} className="border-0 !p-2"/>)}</section>}

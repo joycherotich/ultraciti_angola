@@ -1,0 +1,7 @@
+import {useState} from 'react';import {useI18n,fmtPhone,validPhone} from '../../i18n.jsx';import {Btn,Field,Input,Flag} from '../ui.jsx';import {KINDS} from './ChooseHow.jsx';
+export default function ApplyForm({kind}){const {t}=useI18n();const [f,setF]=useState({n:'',p:''}),[e,setE]=useState({}),[ok,setOk]=useState(false),[busy,setBusy]=useState(false);
+const go=()=>{const x={};if(!f.n.trim())x.n=t('Required field');if(!validPhone(f.p))x.p=t('Invalid phone. Use 9XX XXX XXX.');setE(x);if(Object.keys(x).length)return;setBusy(true);setTimeout(()=>{setBusy(false);setOk(true)},900)};
+return <section id="apply" className="mx-auto max-w-5xl px-4 py-12"><h2 className="mb-4 text-2xl font-bold">{t('Apply now')} · {t(KINDS.find(k=>k[0]===kind)[2])}</h2>
+{ok?<p className="rounded-2xl bg-green-50 p-6 text-green-800">✓ {f.n} · +244 {f.p}</p>:<div className="grid gap-4 rounded-2xl border p-6 sm:grid-cols-3"><Field label={t('Full name')} error={e.n}><Input error={e.n} value={f.n} onChange={x=>setF({...f,n:x.target.value})}/></Field>
+<Field label={t('Phone')} error={e.p}><div className="flex"><span className="flex items-center gap-1 rounded-l-xl border border-r-0 bg-ink/5 px-3 text-sm"><Flag className="h-3 w-5"/>+244</span><Input className="!rounded-l-none" inputMode="tel" placeholder="9XX XXX XXX" error={e.p} value={f.p} onChange={x=>setF({...f,p:fmtPhone(x.target.value)})}/></div></Field>
+<div className="flex items-end"><Btn className="w-full" loading={busy} onClick={go}>{t('Apply now')}</Btn></div></div>}</section>}

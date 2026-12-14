@@ -1,0 +1,3 @@
+import {Play,Apple} from 'lucide-react';import {useI18n} from '../../i18n.jsx';
+export default function StoreBadges({dark}){const {t}=useI18n();const B=[[Play,'GET IT ON','Google Play'],[Apple,'Download on the','App Store']];
+return <div className="flex flex-wrap gap-3">{B.map(([I,a,b])=><a key={b} href="#" aria-label={b} className={`flex items-center gap-2 rounded-lg px-3 py-1.5 ring-1 ring-white/20 ${dark?'bg-white text-ink':'bg-ink text-white'}`}><I size={22} fill="currentColor"/><span className="leading-none"><small className="block text-[9px] uppercase">{t(a)}</small><b className="text-base">{b}</b></span></a>)}</div>}

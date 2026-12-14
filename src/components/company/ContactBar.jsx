@@ -1,0 +1,4 @@
+import {Mail,Phone,MapPin} from 'lucide-react';import {useI18n} from '../../i18n.jsx';
+export default function ContactBar(){const {t}=useI18n();const I=[[Phone,'+244 921 000 000','tel:+244921000000'],[Mail,'info@ultraciti.com','mailto:info@ultraciti.com'],[MapPin,'Luanda, Angola']];
+return <div className="flex flex-wrap items-center gap-x-8 gap-y-4 rounded-3xl bg-brand-soft/50 p-6"><span className="grid h-14 w-14 place-items-center rounded-2xl bg-brand-soft text-brand"><Mail/></span><div className="mr-auto"><h2 className="text-2xl font-bold">{t('Contact Us')}</h2><p className="text-ink/65">{t('We would be glad to hear from you.')}</p></div>
+{I.map(([Ic,l,h])=>{const A=h?'a':'span';return <A key={l} href={h} className="flex items-center gap-2 font-medium"><Ic className="text-brand" size={22}/>{l}</A>})}</div>}
